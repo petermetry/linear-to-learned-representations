@@ -1,10 +1,5 @@
 # From Linear Classifiers to Learned Representations
 
-Machine Learning homework, 2026/2027. Peter John Badie METRY, matricola 2231721.
-
-This repository has the code, the data, the saved results, the figures and the report. The
-report is `report/report.pdf`, and its LaTeX source is `report/report.tex`.
-
 ## Datasets and results
 
 ![The three training sets](assets/dataset-preview.png)
