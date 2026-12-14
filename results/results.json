@@ -1,0 +1,1622 @@
+{
+  "started": "2026-11-26T23:14:15+01:00",
+  "finished": "2026-11-26T23:18:28+01:00",
+  "total_runtime_s": 253.02524046500025,
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "scikit_learn": "1.9.1",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cpus": 2,
+    "blas_threads_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "data_files": {
+    "linear": {
+      "path": "data/linear.npz",
+      "sha256": "ae349a9f17e415c8690826280f2d28ff801806be87ff70e145cdf701e64f1970",
+      "matches_manifest": true
+    },
+    "xor": {
+      "path": "data/xor.npz",
+      "sha256": "66140aa8f6081e7968d42249b75a9350d16929ed7e548db08739b0de399ac17f",
+      "matches_manifest": true
+    },
+    "circles": {
+      "path": "data/circles.npz",
+      "sha256": "8f2a6a0ccd11eae50015dac7122225267aa7a6d6e72830f277f03ac3ffb22f64",
+      "matches_manifest": true
+    }
+  },
+  "protocol": {
+    "n_updates": 1000,
+    "record_every": 1,
+    "logistic": {
+      "lambdas": [
+        0.0,
+        0.001,
+        0.01
+      ],
+      "lr": 0.1
+    },
+    "network": {
+      "widths": [
+        2,
+        16
+      ],
+      "lambdas": [
+        0.0,
+        0.001
+      ],
+      "lr": 0.05,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "svm": {
+      "Cs": [
+        0.1,
+        1.0,
+        10.0
+      ]
+    },
+    "timing_repeats": 3,
+    "curve_dataset": "xor",
+    "long_run_updates": 10000,
+    "seeds": {
+      "network_init": [
+        0,
+        1,
+        2
+      ],
+      "checks_rng": 12345,
+      "monte_carlo": {
+        "linear": 9101,
+        "xor": 9102,
+        "circles": 9103
+      }
+    }
+  },
+  "selection": {
+    "frozen_at": "2026-11-26T23:16:36+01:00",
+    "test_arrays_loaded_before_freezing": false,
+    "curve_dataset_fixed_in_advance": "xor",
+    "selections": {
+      "linear": {
+        "logistic": {
+          "lambda": 0.01,
+          "val_error": 0.0,
+          "rule": "min final val error; tie -> larger lambda",
+          "tied_candidates": [
+            0.0,
+            0.001,
+            0.01
+          ]
+        },
+        "svm": {
+          "C": 0.1,
+          "val_error": 0.0,
+          "rule": "min val error; tie -> smaller C",
+          "tied_candidates": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "network": {
+          "selected": true,
+          "h": 2,
+          "lambda": 0.001,
+          "val_error_mean": 0.0,
+          "rule": "min mean val error over seeds 0,1,2; tie -> smaller h, then larger lambda",
+          "tied_candidates": [
+            [
+              2,
+              0.0
+            ],
+            [
+              2,
+              0.001
+            ],
+            [
+              16,
+              0.0
+            ],
+            [
+              16,
+              0.001
+            ]
+          ]
+        }
+      },
+      "xor": {
+        "logistic": {
+          "lambda": 0.01,
+          "val_error": 0.477,
+          "rule": "min final val error; tie -> larger lambda",
+          "tied_candidates": [
+            0.0,
+            0.001,
+            0.01
+          ]
+        },
+        "svm": {
+          "C": 0.1,
+          "val_error": 0.4815,
+          "rule": "min val error; tie -> smaller C",
+          "tied_candidates": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "network": {
+          "selected": true,
+          "h": 16,
+          "lambda": 0.001,
+          "val_error_mean": 0.10766666666666667,
+          "rule": "min mean val error over seeds 0,1,2; tie -> smaller h, then larger lambda",
+          "tied_candidates": [
+            [
+              16,
+              0.0
+            ],
+            [
+              16,
+              0.001
+            ]
+          ]
+        },
+        "logistic_mapped": {
+          "lambda": 0.01,
+          "val_error": 0.1065,
+          "rule": "min final val error; tie -> larger lambda",
+          "tied_candidates": [
+            0.01
+          ]
+        }
+      },
+      "circles": {
+        "logistic": {
+          "lambda": 0.01,
+          "val_error": 0.496,
+          "rule": "min final val error; tie -> larger lambda",
+          "tied_candidates": [
+            0.0,
+            0.001,
+            0.01
+          ]
+        },
+        "svm": {
+          "C": 0.1,
+          "val_error": 0.496,
+          "rule": "min val error; tie -> smaller C",
+          "tied_candidates": [
+            0.1,
+            1.0,
+            10.0
+          ]
+        },
+        "network": {
+          "selected": true,
+          "h": 16,
+          "lambda": 0.001,
+          "val_error_mean": 0.05050000000000001,
+          "rule": "min mean val error over seeds 0,1,2; tie -> smaller h, then larger lambda",
+          "tied_candidates": [
+            [
+              16,
+              0.0
+            ],
+            [
+              16,
+              0.001
+            ]
+          ]
+        },
+        "logistic_mapped": {
+          "lambda": 0.001,
+          "val_error": 0.051,
+          "rule": "min final val error; tie -> larger lambda",
+          "tied_candidates": [
+            0.0,
+            0.001
+          ]
+        }
+      }
+    },
+    "failed_runs": []
+  },
+  "final_results": [
+    {
+      "dataset": "linear",
+      "model": "logistic",
+      "lambda": 0.01,
+      "C": null,
+      "h": null,
+      "train_error": 0.0,
+      "train_ce": 0.1064211538958571,
+      "val_error": 0.0,
+      "val_ce": 0.10289301827428628,
+      "test_error": 0.0,
+      "test_ce": 0.10302166223520078,
+      "time_train_only_s": 0.13700455299999703,
+      "time_with_diagnostics_s": 0.23341981399994438,
+      "time_fit_s": null
+    },
+    {
+      "dataset": "linear",
+      "model": "svm",
+      "lambda": null,
+      "C": 0.1,
+      "h": null,
+      "train_error": 0.0,
+      "train_ce": null,
+      "val_error": 0.0,
+      "val_ce": null,
+      "test_error": 0.0,
+      "test_ce": null,
+      "time_train_only_s": null,
+      "time_with_diagnostics_s": null,
+      "time_fit_s": 0.028200319000006857
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "per_seed": {
+        "train_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "train_ce": [
+          0.01313743092816712,
+          0.027545648723167792,
+          0.02612480473919935
+        ],
+        "val_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "val_ce": [
+          0.012659641662189114,
+          0.026649183445017044,
+          0.02464087263099682
+        ],
+        "test_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "test_ce": [
+          0.012409804725285821,
+          0.02812457480588052,
+          0.025159851724967274
+        ],
+        "seed": [
+          0,
+          1,
+          2
+        ],
+        "time_train_only_s": [
+          0.40659549499991954,
+          0.4478543190000437,
+          0.38840864700000566
+        ],
+        "time_with_diagnostics_s": [
+          0.5713135010000769,
+          0.6238541089999217,
+          0.5485213609999846
+        ],
+        "dead_units_train": [
+          0,
+          0,
+          0
+        ]
+      },
+      "train_error_mean": 0.0,
+      "train_error_sd": 0.0,
+      "val_error_mean": 0.0,
+      "val_error_sd": 0.0,
+      "test_error_mean": 0.0,
+      "test_error_sd": 0.0,
+      "train_ce_mean": 0.022269294796844752,
+      "train_ce_sd": 0.007940270945864495,
+      "val_ce_mean": 0.021316565912734325,
+      "val_ce_sd": 0.007564065123409897,
+      "test_ce_mean": 0.021898077085377873,
+      "test_ce_sd": 0.00834972334997334,
+      "time_train_only_s_mean": 0.4142861536666563,
+      "time_train_only_s_sd": 0.030459918793887424,
+      "time_with_diagnostics_s_mean": 0.5812296569999944,
+      "time_with_diagnostics_s_sd": 0.038632930806069186
+    },
+    {
+      "dataset": "xor",
+      "model": "logistic",
+      "lambda": 0.01,
+      "C": null,
+      "h": null,
+      "train_error": 0.483,
+      "train_ce": 0.6928933636744508,
+      "val_error": 0.477,
+      "val_ce": 0.692878214848722,
+      "test_error": 0.481,
+      "test_ce": 0.6928832476422035,
+      "time_train_only_s": 0.1288363720000234,
+      "time_with_diagnostics_s": 0.23374526100019466,
+      "time_fit_s": null
+    },
+    {
+      "dataset": "xor",
+      "model": "svm",
+      "lambda": null,
+      "C": 0.1,
+      "h": null,
+      "train_error": 0.4855,
+      "train_ce": null,
+      "val_error": 0.4815,
+      "val_ce": null,
+      "test_error": 0.481,
+      "test_ce": null,
+      "time_train_only_s": null,
+      "time_with_diagnostics_s": null,
+      "time_fit_s": 0.8091909869999654
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "per_seed": {
+        "train_error": [
+          0.10866666666666666,
+          0.109,
+          0.10866666666666666
+        ],
+        "train_ce": [
+          0.35963149855852894,
+          0.35837501795146454,
+          0.3573572284147696
+        ],
+        "val_error": [
+          0.1085,
+          0.1075,
+          0.107
+        ],
+        "val_ce": [
+          0.36417250425502046,
+          0.36410127249045715,
+          0.36226784913902643
+        ],
+        "test_error": [
+          0.109,
+          0.108,
+          0.108
+        ],
+        "test_ce": [
+          0.35982500033679266,
+          0.35735500617502053,
+          0.3550684471933489
+        ],
+        "seed": [
+          0,
+          1,
+          2
+        ],
+        "time_train_only_s": [
+          1.0822535629999948,
+          0.9721212689998993,
+          0.973629388000063
+        ],
+        "time_with_diagnostics_s": [
+          1.188856160000114,
+          1.2545065119998071,
+          1.1939783899999838
+        ],
+        "dead_units_train": [
+          0,
+          0,
+          0
+        ]
+      },
+      "train_error_mean": 0.10877777777777779,
+      "train_error_sd": 0.0001924500897298781,
+      "val_error_mean": 0.10766666666666667,
+      "val_error_sd": 0.0007637626158259741,
+      "test_error_mean": 0.10833333333333334,
+      "test_error_sd": 0.0005773502691896263,
+      "train_ce_mean": 0.35845458164158767,
+      "train_ce_sd": 0.0011392207675812072,
+      "val_ce_mean": 0.36351387529483475,
+      "val_ce_sd": 0.001079677904186897,
+      "test_ce_mean": 0.35741615123505405,
+      "test_ce_sd": 0.0023788660093363896,
+      "time_train_only_s_mean": 1.0093347399999857,
+      "time_train_only_s_sd": 0.06315405502823752,
+      "time_with_diagnostics_s_mean": 1.212447020666635,
+      "time_with_diagnostics_s_sd": 0.03651451654406475
+    },
+    {
+      "dataset": "xor",
+      "model": "logistic_mapped",
+      "lambda": 0.01,
+      "C": null,
+      "h": null,
+      "train_error": 0.10883333333333334,
+      "train_ce": 0.38654761622560907,
+      "val_error": 0.1065,
+      "val_ce": 0.39490787268684147,
+      "test_error": 0.109,
+      "test_ce": 0.3803727704111785,
+      "time_train_only_s": 0.14899670699992384,
+      "time_with_diagnostics_s": 0.2460253050001029,
+      "time_fit_s": null
+    },
+    {
+      "dataset": "circles",
+      "model": "logistic",
+      "lambda": 0.01,
+      "C": null,
+      "h": null,
+      "train_error": 0.49133333333333334,
+      "train_ce": 0.6929731453101061,
+      "val_error": 0.496,
+      "val_ce": 0.6931097525078391,
+      "test_error": 0.499,
+      "test_ce": 0.6930691688458848,
+      "time_train_only_s": 0.1423144670000056,
+      "time_with_diagnostics_s": 0.24449610700003177,
+      "time_fit_s": null
+    },
+    {
+      "dataset": "circles",
+      "model": "svm",
+      "lambda": null,
+      "C": 0.1,
+      "h": null,
+      "train_error": 0.49133333333333334,
+      "train_ce": null,
+      "val_error": 0.496,
+      "val_ce": null,
+      "test_error": 0.499,
+      "test_ce": null,
+      "time_train_only_s": null,
+      "time_with_diagnostics_s": null,
+      "time_fit_s": 0.5533783819998916
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "per_seed": {
+        "train_error": [
+          0.051333333333333335,
+          0.051333333333333335,
+          0.051166666666666666
+        ],
+        "train_ce": [
+          0.25472087679879396,
+          0.2504509450299127,
+          0.25162544322749464
+        ],
+        "val_error": [
+          0.0505,
+          0.0505,
+          0.0505
+        ],
+        "val_ce": [
+          0.25928070715789137,
+          0.25070534995884985,
+          0.25324612559876525
+        ],
+        "test_error": [
+          0.045,
+          0.045,
+          0.045
+        ],
+        "test_ce": [
+          0.2440043411552221,
+          0.24286220682016002,
+          0.2431038765534445
+        ],
+        "seed": [
+          0,
+          1,
+          2
+        ],
+        "time_train_only_s": [
+          0.947033188999967,
+          1.0008086909999747,
+          0.9504468120001093
+        ],
+        "time_with_diagnostics_s": [
+          1.1488120020001134,
+          1.17248785400011,
+          1.3012919079999392
+        ],
+        "dead_units_train": [
+          0,
+          0,
+          0
+        ]
+      },
+      "train_error_mean": 0.051277777777777776,
+      "train_error_sd": 9.622504486493904e-05,
+      "val_error_mean": 0.05050000000000001,
+      "val_error_sd": 8.498374721940739e-18,
+      "test_error_mean": 0.045000000000000005,
+      "test_error_sd": 8.498374721940739e-18,
+      "train_ce_mean": 0.2522657550187338,
+      "train_ce_sd": 0.0022058056850559667,
+      "val_ce_mean": 0.25441072757183547,
+      "val_ce_sd": 0.004404703291885572,
+      "test_ce_mean": 0.24332347484294217,
+      "test_ce_sd": 0.0006019013759700678,
+      "time_train_only_s_mean": 0.9660962306666837,
+      "time_train_only_s_sd": 0.030110286984509183,
+      "time_with_diagnostics_s_mean": 1.2075305880000542,
+      "time_with_diagnostics_s_sd": 0.08205806077450323
+    },
+    {
+      "dataset": "circles",
+      "model": "logistic_mapped",
+      "lambda": 0.001,
+      "C": null,
+      "h": null,
+      "train_error": 0.051833333333333335,
+      "train_ce": 0.24283891452028525,
+      "val_error": 0.051,
+      "val_ce": 0.24463751005411175,
+      "test_error": 0.045,
+      "test_ce": 0.23529355002190566,
+      "time_train_only_s": 0.13192920300002697,
+      "time_with_diagnostics_s": 0.21816431000002012,
+      "time_fit_s": null
+    }
+  ],
+  "references": {
+    "linear": {
+      "train": 0.0,
+      "val": 0.0,
+      "test": 0.0,
+      "population_mc": {
+        "mc_seed": 9101,
+        "mc_size": 200000,
+        "reference_rule_error": 0.0,
+        "reference_rule_se": 0.0,
+        "best_halfplane_error": 0.0,
+        "best_halfplane": {
+          "error": 0.0,
+          "mistakes": 0,
+          "angle_rad": 0.3839724354387525,
+          "offset": 0.13903437161983617,
+          "n_angles": 360
+        },
+        "majority_class_error": 0.405795
+      },
+      "best_halfplane_train": {
+        "error": 0.0,
+        "mistakes": 0,
+        "angle_rad": 0.35779249665883756,
+        "offset": 0.147035697294164,
+        "n_angles": 720
+      }
+    },
+    "xor": {
+      "train": 0.109,
+      "val": 0.106,
+      "test": 0.108,
+      "population_mc": {
+        "mc_seed": 9102,
+        "mc_size": 200000,
+        "reference_rule_error": 0.099635,
+        "reference_rule_se": 0.0006697307920911207,
+        "best_halfplane_error": 0.303755,
+        "best_halfplane": {
+          "error": 0.303755,
+          "mistakes": 60751,
+          "angle_rad": 0.7853981633974483,
+          "offset": -0.5979104929740912,
+          "n_angles": 360
+        },
+        "majority_class_error": 0.498255
+      },
+      "best_halfplane_train": {
+        "error": 0.30316666666666664,
+        "mistakes": 1819,
+        "angle_rad": 5.471607205002223,
+        "offset": 0.6268479756996861,
+        "n_angles": 720
+      }
+    },
+    "circles": {
+      "train": 0.051166666666666666,
+      "val": 0.0505,
+      "test": 0.045,
+      "population_mc": {
+        "mc_seed": 9103,
+        "mc_size": 200000,
+        "reference_rule_error": 0.050005,
+        "reference_rule_se": 0.00048736280107841636,
+        "best_halfplane_error": 0.358125,
+        "best_halfplane": {
+          "error": 0.358125,
+          "mistakes": 71625,
+          "angle_rad": 1.5882496193148399,
+          "offset": 0.7048490154416438,
+          "n_angles": 360
+        },
+        "majority_class_error": 0.499405
+      },
+      "best_halfplane_train": {
+        "error": 0.3576666666666667,
+        "mistakes": 2146,
+        "angle_rad": 1.8849555921538759,
+        "offset": 0.7264833582064705,
+        "n_angles": 720
+      }
+    }
+  },
+  "sampling_uncertainty": {
+    "n=6000": {
+      "hoeffding_95_halfwidth": 0.01753301517640823,
+      "binomial_se_at_10pct": 0.0038729833462074173,
+      "binomial_se_at_5pct": 0.0028136571693556886,
+      "one_mistake": 0.00016666666666666666
+    },
+    "n=2000": {
+      "hoeffding_95_halfwidth": 0.030368073095415258,
+      "binomial_se_at_10pct": 0.00670820393249937,
+      "binomial_se_at_5pct": 0.004873397172404482,
+      "one_mistake": 0.0005
+    },
+    "n=1000": {
+      "hoeffding_95_halfwidth": 0.04294694083467376,
+      "binomial_se_at_10pct": 0.009486832980505138,
+      "binomial_se_at_5pct": 0.006892024376045111,
+      "one_mistake": 0.001
+    }
+  },
+  "monotonicity": [
+    {
+      "dataset": "linear",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.0,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "linear",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.001,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "linear",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.01,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 19,
+      "train_error_increases": 19,
+      "val_error_increases": 15
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 2,
+      "train_error_increases": 2,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 6,
+      "train_error_increases": 6,
+      "val_error_increases": 2
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 19,
+      "train_error_increases": 19,
+      "val_error_increases": 15
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 2,
+      "train_error_increases": 2,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 6,
+      "train_error_increases": 6,
+      "val_error_increases": 3
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "linear",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "xor",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.0,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 114,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 3.3306690738754696e-16,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "xor",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.001,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 131,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 3.3306690738754696e-16,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "xor",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.01,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 135,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 3.3306690738754696e-16,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 26,
+      "train_error_increases": 26,
+      "val_error_increases": 20
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 60,
+      "train_error_increases": 60,
+      "val_error_increases": 38
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 56,
+      "train_error_increases": 56,
+      "val_error_increases": 41
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 31,
+      "train_error_increases": 31,
+      "val_error_increases": 22
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 63,
+      "train_error_increases": 63,
+      "val_error_increases": 40
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 56,
+      "train_error_increases": 56,
+      "val_error_increases": 41
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 13,
+      "train_error_increases": 13,
+      "val_error_increases": 14
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 10,
+      "train_error_increases": 10,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 4,
+      "train_error_increases": 4,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 15,
+      "train_error_increases": 15,
+      "val_error_increases": 17
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 11,
+      "train_error_increases": 11,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "xor",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 6,
+      "train_error_increases": 6,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "xor",
+      "model": "logistic_mapped",
+      "h": null,
+      "lambda": 0.0,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 1,
+      "train_error_increases": 1,
+      "val_error_increases": 2
+    },
+    {
+      "dataset": "xor",
+      "model": "logistic_mapped",
+      "h": null,
+      "lambda": 0.001,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 1,
+      "train_error_increases": 1,
+      "val_error_increases": 2
+    },
+    {
+      "dataset": "xor",
+      "model": "logistic_mapped",
+      "h": null,
+      "lambda": 0.01,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 1,
+      "train_error_increases": 1,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "circles",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.0,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 51,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 2.220446049250313e-16,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "circles",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.001,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 123,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 3.3306690738754696e-16,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "circles",
+      "model": "logistic",
+      "h": null,
+      "lambda": 0.01,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 123,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 2.220446049250313e-16,
+      "objective_down_error_up": 0,
+      "train_error_increases": 0,
+      "val_error_increases": 0
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 119,
+      "train_error_increases": 119,
+      "val_error_increases": 73
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 155,
+      "train_error_increases": 155,
+      "val_error_increases": 80
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.0,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 147,
+      "train_error_increases": 147,
+      "val_error_increases": 99
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 101,
+      "train_error_increases": 101,
+      "val_error_increases": 74
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 149,
+      "train_error_increases": 149,
+      "val_error_increases": 79
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 2,
+      "lambda": 0.001,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 124,
+      "train_error_increases": 124,
+      "val_error_increases": 96
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 7,
+      "train_error_increases": 7,
+      "val_error_increases": 7
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 12,
+      "train_error_increases": 12,
+      "val_error_increases": 13
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.0,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 16,
+      "train_error_increases": 16,
+      "val_error_increases": 10
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 0,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 8,
+      "train_error_increases": 8,
+      "val_error_increases": 9
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 1,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 13,
+      "train_error_increases": 13,
+      "val_error_increases": 17
+    },
+    {
+      "dataset": "circles",
+      "model": "network",
+      "h": 16,
+      "lambda": 0.001,
+      "seed": 2,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 19,
+      "train_error_increases": 19,
+      "val_error_increases": 9
+    },
+    {
+      "dataset": "circles",
+      "model": "logistic_mapped",
+      "h": null,
+      "lambda": 0.0,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 5,
+      "train_error_increases": 5,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "circles",
+      "model": "logistic_mapped",
+      "h": null,
+      "lambda": 0.001,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 4,
+      "train_error_increases": 4,
+      "val_error_increases": 1
+    },
+    {
+      "dataset": "circles",
+      "model": "logistic_mapped",
+      "h": null,
+      "lambda": 0.01,
+      "seed": null,
+      "n_steps": 1000,
+      "objective_increases": 0,
+      "objective_increases_above_1e-12": 0,
+      "max_objective_increase": 0.0,
+      "objective_down_error_up": 5,
+      "train_error_increases": 5,
+      "val_error_increases": 1
+    }
+  ],
+  "failed_runs": [],
+  "supplementary_long_runs": [
+    {
+      "dataset": "xor",
+      "seed": 0,
+      "h": 2,
+      "lambda": 0.0,
+      "status": "finished",
+      "final_params": {
+        "W1": [
+          [
+            -0.7202542249081213,
+            -1.220763668760583
+          ],
+          [
+            0.847174359026746,
+            -1.3839642699994712
+          ]
+        ],
+        "b1": [
+          -0.44144488566036155,
+          -0.6169655569759291
+        ],
+        "W2": [
+          [
+            -1.520817632836334,
+            1.6301466137233795
+          ]
+        ],
+        "b2": [
+          -0.041972279575190605
+        ]
+      },
+      "final_train_error": 0.3005,
+      "final_val_error": 0.305,
+      "final_grad_norm": 6.250265106412861e-05
+    },
+    {
+      "dataset": "xor",
+      "seed": 1,
+      "h": 2,
+      "lambda": 0.0,
+      "status": "finished",
+      "final_params": {
+        "W1": [
+          [
+            -1.376435182871012,
+            1.3390102194671616
+          ],
+          [
+            1.5231987499315014,
+            -1.5285468631446932
+          ]
+        ],
+        "b1": [
+          -0.39841022411692617,
+          -0.4796604551699667
+        ],
+        "W2": [
+          [
+            1.8599145264180408,
+            1.7828210816069676
+          ]
+        ],
+        "b2": [
+          -2.1193740526697757
+        ]
+      },
+      "final_train_error": 0.12083333333333333,
+      "final_val_error": 0.1185,
+      "final_grad_norm": 2.2661435117447012e-05
+    },
+    {
+      "dataset": "xor",
+      "seed": 2,
+      "h": 2,
+      "lambda": 0.0,
+      "status": "finished",
+      "final_params": {
+        "W1": [
+          [
+            0.8016767752794521,
+            -1.3706903110425561
+          ],
+          [
+            -0.8672415144439638,
+            -2.3007676155935157
+          ]
+        ],
+        "b1": [
+          -0.5756761548032792,
+          -0.3885344302102531
+        ],
+        "W2": [
+          [
+            2.0391367594915155,
+            -0.8557853303736058
+          ]
+        ],
+        "b2": [
+          -0.03859343310001007
+        ]
+      },
+      "final_train_error": 0.30033333333333334,
+      "final_val_error": 0.305,
+      "final_grad_norm": 0.0001201301220943443
+    },
+    {
+      "dataset": "circles",
+      "seed": 0,
+      "h": 2,
+      "lambda": 0.0,
+      "status": "finished",
+      "final_params": {
+        "W1": [
+          [
+            1.0138637826291153,
+            0.2577695939814955
+          ],
+          [
+            2.262356876656487,
+            0.6137198056107611
+          ]
+        ],
+        "b1": [
+          1.9009818101574811,
+          -0.32476297878501653
+        ],
+        "W2": [
+          [
+            -2.1949241719696255,
+            2.2902527592953614
+          ]
+        ],
+        "b2": [
+          2.5569376130749433
+        ]
+      },
+      "final_train_error": 0.241,
+      "final_val_error": 0.2335,
+      "final_grad_norm": 0.0008489212270092214
+    },
+    {
+      "dataset": "circles",
+      "seed": 1,
+      "h": 2,
+      "lambda": 0.0,
+      "status": "finished",
+      "final_params": {
+        "W1": [
+          [
+            -0.7296063049286746,
+            1.754123180320839
+          ],
+          [
+            0.5147798764343049,
+            -1.9836123744965606
+          ]
+        ],
+        "b1": [
+          -0.9774783117582796,
+          -1.0640288104935662
+        ],
+        "W2": [
+          [
+            2.0444698643441512,
+            1.9039641361202981
+          ]
+        ],
+        "b2": [
+          -1.1574819346586098
+        ]
+      },
+      "final_train_error": 0.2205,
+      "final_val_error": 0.223,
+      "final_grad_norm": 9.445870839926017e-06
+    },
+    {
+      "dataset": "circles",
+      "seed": 2,
+      "h": 2,
+      "lambda": 0.0,
+      "status": "finished",
+      "final_params": {
+        "W1": [
+          [
+            1.0822020873022782,
+            1.2547840750704908
+          ],
+          [
+            -0.7690100420255483,
+            -2.374825846814155
+          ]
+        ],
+        "b1": [
+          -0.8188283266157282,
+          -1.419780875233869
+        ],
+        "W2": [
+          [
+            2.172864684129268,
+            1.6645803181992416
+          ]
+        ],
+        "b2": [
+          -1.1008052903444365
+        ]
+      },
+      "final_train_error": 0.22733333333333333,
+      "final_val_error": 0.2315,
+      "final_grad_norm": 1.4330252916684329e-05
+    }
+  ]
+}

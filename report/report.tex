@@ -1,0 +1,334 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{8pt}
+% figures/ when compiled on its own (e.g. Overleaf), ../figures/ inside the submission folder
+\graphicspath{{figures/}{../figures/}}
+
+% Student details
+\newcommand{\studentname}{Peter John Badie METRY}
+\newcommand{\studentid}{Matricola: 2231721}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\pp}{\,pp}
+
+\title{\vspace{-1.2cm}\textbf{From Linear Classifiers to Learned Representations}\\[2pt]}
+\author{\studentname \quad \studentid}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.9cm}
+
+On these three datasets it was possible to tell the two kinds of failure apart. Logistic
+regression and the linear SVM get 48--50\% error on \texttt{xor} and \texttt{circles}, and that
+is a limit of the model class: a sweep over all half-planes finds no affine rule with less than
+30.3\% (\texttt{xor}) or 35.8\% (\texttt{circles}) training error, while the rule that generated
+the labels gets about 10\% and 5\%. The logistic fits had converged (the gradient norm is about
+$10^{-13}$ after 1000 updates), so more training would not have helped. A ReLU network with 16
+hidden units and logistic regression on the prescribed feature maps both reach the error of the
+generating rule on the validation and test sets (Table~\ref{tab:main}). There is one real
+optimization failure. With $h=2$ on \texttt{xor}, seeds 0 and 2 get stuck at about 31\%
+validation error while seed~1 reaches 11.75\% with the same architecture, and training ten times
+longer does not change this (Fig.~\ref{fig:long}).
+
+\section{Protocol and pre-registered prediction}
+\textbf{Protocol} (Homework \S2--5). Each dataset is split into 6000 training, 2000 validation and
+1000 test points. The inputs are standardized with the mean and population standard deviation
+($\mathrm{ddof}=0$) of the training set only; the fitted transform comes after the feature map,
+is stored with each model, and is reused on the validation set, the test set and the plotting
+grids. Logistic regression and the network minimize
+$F(\theta)=\frac1n\sum_i \mathrm{BCE}(z_i,y_i)+\lambda\sum\|W\|^2$, and the biases are not
+penalized. I derived the gradients by hand (backpropagation as in Week~7, with
+$\mathrm{ReLU}'(0)=0$). Every run does exactly 1000 full-gradient updates and keeps the last
+iterate. Diagnostics are recorded at every update, $t=0,\dots,1000$, and no run produced a
+nonfinite value. Logistic regression starts from zero with learning rate 0.1, and the network
+uses the initialization of \S3 with seeds 0, 1 and 2 and learning rate 0.05. The SVM is
+scikit-learn's \texttt{SVC(kernel="linear")}. Model selection uses only the validation data and
+the tie-breaking rules of the assignment. The code reads the test arrays only after it has
+written \texttt{results/selection.json}, and \texttt{xor} was fixed as the dataset for the
+Experiment~C curves before any training run.
+
+\textbf{Prediction} (written to \texttt{PREDICTIONS.md} before any training). On the model class:
+an affine rule can represent \texttt{linear} exactly, since its labels come from an affine rule
+with a margin of 0.2 and standardization is itself affine. It cannot represent \texttt{xor}, whose
+Bayes boundary is the pair of axes, or \texttt{circles}, whose boundary is a circle. On those two
+datasets a single half-plane can at best cut off one \texttt{xor} cluster ($\approx$30\% error)
+or one slice of the outer ring ($\gtrsim$35\%). On the optimizer: I expected logistic regression
+to decrease its convex, smooth objective at every step. On \texttt{linear} with $\lambda=0$ there
+is no finite minimizer, so the weights should keep growing, and on the two symmetric datasets
+the cross-entropy minimizer should be close to a constant ($\approx$50\% error). The network
+objective is nonconvex, so I expected the $h=2$ results to depend on the seed and $h=16$ to get
+close to the noise level, provided 1000 steps at rate 0.05 were enough.
+
+\section{Implementation checks (Homework \S4)}
+All nine splits have the expected shapes ($n\times2$ inputs and $n$ labels), finite inputs and
+labels in $\{0,1\}$, and the SHA-256 hashes of the data files match \texttt{manifest.json}. After
+standardization, the largest absolute mean of a training feature is $1.3\times10^{-15}$ and the
+largest deviation of a standard deviation from 1 is $2.2\times10^{-15}$, mapped features
+included.
+
+To test the vectorized code I wrote a separate scalar loop and compared the probabilities on five
+examples for six model variants (logistic regression, $h=2$ and $h=16$, each on 2-D and 3-D
+inputs); the largest difference was $1.1\times10^{-16}$. Each gradient has the same shape as its
+parameter: $(1,d)$ and $(1)$ for the logistic $W$ and $b$, and $(h,d)$, $(h)$, $(1,h)$ and $(1)$
+for the network's $W^1$, $b^1$, $W^2$ and $b^2$. Central finite differences with
+$\varepsilon=10^{-6}$ on every coordinate, at random parameters and with
+$\lambda\in\{0,10^{-2}\}$, agree with the hand-derived gradients to a relative error of at most
+$1.2\times10^{-7}$.
+
+The same seed always gives the same weights. Over many seeds the empirical variances are 0.991
+for $W^1$ (target $2/d=1$) and 0.0610 for $W^2$ (target $1/h=0.0625$), and the biases start at
+zero. Logistic regression initialized at zero has loss $\log2$, as it should. In all 51 runs of
+the hand-written models, a second run without diagnostics (the one used for timing) ends with
+bitwise identical parameters.
+
+\section{Results}
+\begin{table}[t]
+\centering\small
+\caption{Selected models, chosen on the validation set only. All error columns are
+classification errors in percent. For the network, the entries are the mean and the sample
+standard deviation ($\mathrm{ddof}=1$) over seeds 0, 1 and 2 of the selected $(h,\lambda)$, so
+they only measure sensitivity to the initialization. Test CE is the unregularized mean
+cross-entropy in nats. Time is the median wall-clock time of three repetitions of the 1000
+updates on one machine with single-threaded BLAS, without the diagnostic evaluations.
+$^\dagger$: \texttt{libsvm} fit time, which cannot be compared with the gradient-descent times.
+The rows in italics apply the generating rule from \texttt{generate\_data.py} to the same
+splits; it is a reference and was not learned.}
+\label{tab:main}
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Data & Model & Selected & Train err. & Val. err. & Test err. & Test CE & Time (s) \\
+\midrule
+linear & Logistic & $\lambda$=$10^{-2}$ & 0.00 & 0.00 & 0.00 & 0.103 & 0.14 \\
+ & Linear SVM & $C$=0.1 & 0.00 & 0.00 & 0.00 & -- & 0.03$^\dagger$ \\
+ & ReLU network & $h$=2, $\lambda$=$10^{-3}$ & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00 & 0.022 $\pm$ 0.008 & 0.41 \\
+ & \textit{Generating rule} & \textit{reference} & \textit{0.00} & \textit{0.00} & \textit{0.00} & -- & -- \\
+\midrule
+xor & Logistic & $\lambda$=$10^{-2}$ & 48.30 & 47.70 & 48.10 & 0.693 & 0.13 \\
+ & Linear SVM & $C$=0.1 & 48.55 & 48.15 & 48.10 & -- & 0.81$^\dagger$ \\
+ & ReLU network & $h$=16, $\lambda$=$10^{-3}$ & 10.88 $\pm$ 0.02 & 10.77 $\pm$ 0.08 & 10.83 $\pm$ 0.06 & 0.357 $\pm$ 0.002 & 1.01 \\
+ & Logistic on $\phi(x)$ & $\lambda$=$10^{-2}$ & 10.88 & 10.65 & 10.90 & 0.380 & 0.15 \\
+ & \textit{Generating rule} & \textit{reference} & \textit{10.90} & \textit{10.60} & \textit{10.80} & -- & -- \\
+\midrule
+circles & Logistic & $\lambda$=$10^{-2}$ & 49.13 & 49.60 & 49.90 & 0.693 & 0.14 \\
+ & Linear SVM & $C$=0.1 & 49.13 & 49.60 & 49.90 & -- & 0.55$^\dagger$ \\
+ & ReLU network & $h$=16, $\lambda$=$10^{-3}$ & 5.13 $\pm$ 0.01 & 5.05 $\pm$ 0.00 & 4.50 $\pm$ 0.00 & 0.243 $\pm$ 0.001 & 0.97 \\
+ & Logistic on $\phi(x)$ & $\lambda$=$10^{-3}$ & 5.18 & 5.10 & 4.50 & 0.235 & 0.13 \\
+ & \textit{Generating rule} & \textit{reference} & \textit{5.12} & \textit{5.05} & \textit{4.50} & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{decision_regions.pdf}
+\caption{Decision regions in the original input plane, computed on a $400\times400$ grid and
+drawn with the training points; all panels of a dataset share the same axis limits. Blue is
+class 0 and red is class 1, for points and regions alike. The black curve is the learned
+boundary ($\hat p=1/2$, or SVM score 0) and the dashed curve is the generating rule (the axes
+for \texttt{xor}, the circle $r=0.95$ for \texttt{circles}). The network panels show seed 0 of
+the selected configuration, a choice made in advance. On \texttt{circles} both affine models
+predict class~1 everywhere in the plotted area, so there is no boundary to draw.}
+\label{fig:dr}
+\end{figure}
+
+Table~\ref{tab:main} lists the selected models, Fig.~\ref{fig:dr} shows their boundaries, and
+Appendix~A has the validation result of every candidate. There were many ties. Every candidate
+has 0\% validation error on \texttt{linear}, and the three values of $C$ give the same SVM
+validation error on every dataset, so the tie-breaking rules picked $\lambda=10^{-2}$, $C=0.1$
+and $(h,\lambda)=(2,10^{-3})$ on \texttt{linear}. On \texttt{xor} and \texttt{circles} the two
+$h=16$ networks tie as well, and $\lambda=10^{-3}$ is chosen. Figure~\ref{fig:curves} shows the
+Experiment~C curves on \texttt{xor}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{training_curves_xor.pdf}
+\caption{Experiment C on \texttt{xor} for the selected logistic model ($\lambda=10^{-2}$) and the
+selected network ($h=16$, $\lambda=10^{-3}$, one curve per seed). From left to right: the
+regularized objective that gradient descent minimizes, the unregularized validation
+cross-entropy, and the training and validation classification errors. The dotted line is the
+error of the Bayes rule (9.96\%, estimated by Monte Carlo on fresh samples).}
+\label{fig:curves}
+\end{figure}
+
+\section{Discussion}
+\textbf{Which failures come from affine boundaries?} Logistic regression and the SVM fail on
+\texttt{xor} and \texttt{circles} because of the model class. I swept 720 directions and, for
+each one, found the best offset exactly; the best affine rule still has 30.3\% (\texttt{xor}) and
+35.8\% (\texttt{circles}) training error, compared with 10.9\% and 5.1\% for the generating rule.
+Optimization does not explain the failure, since the logistic gradient norm at $T=1000$ is about
+$10^{-13}$. Regularization does not explain it either, because every $\lambda$ and every $C$
+gives the same validation error, and with training, validation and test errors within 0.8\pp\ of
+each other a lack of data is ruled out too. The fitted models (48--50\%) are actually worse than
+the best half-plane, and that extra gap is due to the training criterion. These samples are close
+to point-symmetric, and the cross-entropy is minimized by an almost constant score
+($\|w\|^2=0.002$ on \texttt{xor} and $0.0002$ on \texttt{circles}). The hinge loss gives an almost
+constant solution on \texttt{circles} ($\|w\|\approx10^{-4}$) and a line through two clusters on
+\texttt{xor}. On \texttt{circles} both affine models predict class~1 everywhere
+(Fig.~\ref{fig:dr}).
+
+Two of the failures have other causes. The first is the $h=2$ network on \texttt{xor}: seeds 0
+and 2 end at 30.95\% and 30.70\% validation error, and seed~1 at 11.75\%. Seed~1 found
+essentially the construction from Week~7. After the long run its two units have input weights
+of about $(-1.4,1.3)$ and $(1.5,-1.5)$, i.e.\ $\mathrm{ReLU}(\pm(u_1-u_2)+b_k)$ in standardized
+coordinates. When trained for 10\,000 updates (Fig.~\ref{fig:long}), seeds 0 and 2 stayed at
+30.0\% training error with gradient norms of $6\times10^{-5}$ and $1.2\times10^{-4}$; at $T=1000$
+their objective values were about 0.53, against 0.386 for seed~1. They sit at stationary points
+of a nonconvex objective, and 30\% is the error of a single cut that separates one cluster from
+the rest. The problem is the initialization, and a larger budget would not fix it. The second
+case is $h=2$ on \texttt{circles}, where all three seeds end between 23.7\% and 25.3\% validation
+error. This looks like a capacity limit: with two units the score is linear on at most four
+regions bounded by two lines, and no bounded class-0 region can be formed that way.
+
+\textbf{Hidden units and seed variability.} Going from $h=2$ to $h=16$ reduces the mean training
+error from about 24.5\% to 10.9\% on \texttt{xor} and from about 23.7\% to 5.1\% on
+\texttt{circles}, and the validation error drops by the same amount (Appendix~A). Only the
+selected $h=16$ networks were evaluated on the test set, where they get $10.83\pm0.06$\% and
+$4.50\pm0.00$\%. The training error stops at the noise level, so the 65 parameters do not overfit
+6000 points in two dimensions; here, more units improve the training error and the held-out
+error together. On \texttt{linear}, $h=2$ is already enough. The spread over seeds is very small
+for $h=16$ (standard deviation at most 0.08\pp) and large for $h=2$. That tells us how much the
+result on this particular training sample depends on the initialization. It is not a confidence
+interval for new training samples. Three seeds are also too few to estimate how often training
+succeeds, and they say nothing about how the data vary from one sample to another.
+
+\textbf{Handcrafted features and the network.} On the test set, logistic regression on $\phi$
+does as well as the network: 10.90\% against $10.83\pm0.06$\% on \texttt{xor}, and 4.50\% for
+both on \texttt{circles}. It uses 4 parameters instead of 65 and about a seventh of the time,
+its objective is convex so the seed plays no role, and its boundaries are smooth. A model that
+is linear in $\phi(x)$ has the boundary $\{x: w_1x_1+w_2x_2+w_3g(x)+b=0\}$, which is a level set
+of a nonlinear function of $x$ (standardizing each coordinate keeps the model linear in $\phi$).
+In raw coordinates the learned \texttt{circles} boundary is a circle of radius 1.016 centred at
+$(0.005,0.004)$, and the \texttt{xor} boundary is the nearly degenerate hyperbola
+$(x_1+0.031)(x_2+0.004)=-0.003$, which is very close to the two axes. The network reaches the
+same error with a polygon and bent lines (Fig.~\ref{fig:dr}). Each map builds in some knowledge
+of how the data were generated. The product $x_1x_2$ assumes that the class depends on the signs
+of the raw coordinates, that is, on quadrants around the origin aligned with the axes. The term
+$x_1^2+x_2^2$ assumes the boundary is a circle, and with the linear terms that circle can have any
+centre and radius. The network has none of this built in and has to find the structure through
+nonconvex optimization. The comparison favours $\phi$ because these assumptions are correct for
+our data; with the two maps swapped, the advantage would disappear.
+
+\textbf{Label noise, sample size and zero training error.} The generator flips 10\% of the
+\texttt{xor} labels and 5\% of the \texttt{circles} labels, so the generating rule itself has
+10.90/10.60/10.80\% and 5.12/5.05/4.50\% error on train/val/test. That is the floor, and every
+nonlinear model in Table~\ref{tab:main} is within 0.2\pp\ of it on every split. The lower test
+error on \texttt{circles} (4.5\%) just means that split had fewer flipped labels. One mistake is
+worth 0.1\pp\ of test error. The binomial standard error is 0.95\pp\ at 10\% and 0.69\pp\ at 5\%,
+and the 95\% Chernoff--Hoeffding half-width for one fixed classifier (Week~1) is 4.3\pp\ on the
+test set and 3.0\pp\ on the validation set. The differences between the network, logistic
+regression on $\phi$ and the reference rule are far below these values, while the gaps between
+the affine models and the others (37\pp\ on \texttt{xor} and 45\pp\ on \texttt{circles}) are far
+above them. Zero training error would not, on its own, show that a model is better. Every model
+reaches it on \texttt{linear}, yet their test cross-entropies differ (0.103 for logistic
+regression and 0.022 for the network), and unregularized logistic regression only gets there with
+weights that grow without bound. On \texttt{xor} and \texttt{circles}, zero training error would
+mean fitting the roughly 654 and 307 flipped training labels, which is memorizing noise. The
+useful evidence is the held-out error compared with the noise floor.
+
+\textbf{What convex optimization can justify.} The logistic objective is convex, because its
+Hessian $\frac1n\sum p_i(1-p_i)\tilde x_i\tilde x_i^\top+2\lambda\,\mathrm{diag}(I,0)$ is positive
+semidefinite (Week~5). It is also $L$-smooth with
+$L=\lambda_{\max}(\tfrac1n\tilde X^\top\tilde X)/4+2\lambda$, where $\tilde x=(x,1)$; on our
+standardized data this gives $L=0.25$--$0.31$ and $\eta L\le0.031<1$. Under these assumptions the
+descent lemma (Weeks~6--7) gives $F(\theta_{t+1})\le F(\theta_t)-\eta(1-\eta L/2)\|\nabla F\|^2$,
+and in the 15 logistic runs no objective increase was larger than $4\times10^{-16}$, which is
+rounding error. If a minimizer $\theta^*$ exists, then starting from zero
+$F(\theta_T)-F(\theta^*)\le\|\theta^*\|^2/(2\eta T)$. For $\lambda>0$ there is a unique
+minimizer. The objective is coercive in $w$ because of the penalty and in the unpenalized bias
+because both classes are present, and its Hessian is positive definite. It is still not globally
+strongly convex in $b$, since the curvature $p(1-p)$ goes to 0 as $|b|\to\infty$. The geometric
+rate therefore does not apply as stated (Week~4 makes the same remark about an unpenalized SVM
+bias); it only holds on the bounded sublevel set that gradient descent, being monotone, never
+leaves. For $\lambda=0$ on \texttt{xor} and \texttt{circles} the classes overlap and a finite
+minimizer exists. On \texttt{linear} with $\lambda=0$ the data are strictly separable (the
+generating rule has a margin of at least 0.2 on every training point), so $\inf F=0$ is never
+attained (Week~6, Ex.~1) and the bound above has no meaning. The same argument still works
+against any comparator $u=av$, where $v$ separates the data with margin $\gamma$:
+$F(\theta_T)\le e^{-a\gamma}+a^2\|v\|^2/(2\eta T)$. This goes to 0 if $a$ grows like $\log T$,
+while $\|\theta_t\|\to\infty$. The runs agree: at $t=10,100,1000$ we have
+$\|w\|^2=0.17,\,4.06,\,25.0$ and $F=0.518,\,0.178,\,0.037$, with zero training error from $t=10$
+on. With $\lambda=10^{-2}$, $\|w\|^2$ levels off at 8.29 and the gradient norm is
+$4.5\times10^{-4}$.
+
+None of this carries over to the network. Its objective is nonconvex (Week~7, Ex.~5.1), and
+permuting the hidden units alone gives $h!$ equivalent minimizers, so the set of minimizers
+cannot be convex. ReLU is not differentiable where a preactivation is 0. The curvature grows with
+the weights, so there is no global $L$ that would justify $\eta=0.05$. A stationary point does not
+have to be a global minimum, as the two $h=2$ solutions on \texttt{xor} show, and weight decay
+does not make the problem strongly convex. In our 36 network runs the objective never went up,
+but nothing in the theory guarantees that.
+
+\textbf{Objective, error and cost (Experiment C).} The error does not have to fall whenever the
+objective does. For the selected \texttt{xor} network the training error went up in 15, 11 and 6
+of the 1000 updates (seeds 0, 1 and 2), each time while the objective went down, and across all
+the networks this happened in as many as 155 updates. The objective is an average of a smooth
+loss, whereas the error counts the points on the wrong side of $\hat p=1/2$, so a step can lower
+the mean log-loss and still push a few points across the threshold. In Fig.~\ref{fig:curves},
+seed~0 stays at about 31\% training error from update 31 to update 75 while its objective keeps
+decreasing. The validation cross-entropy never starts to rise, so there is no overfitting within
+the budget. On the same machine and without diagnostics, 1000 updates take about 0.13\,s for
+logistic regression (3--4 parameters), 0.41\,s for $h=2$ (9 parameters) and 1.0\,s for $h=16$
+(65 parameters), and the cost of one update grows with $n\,h\,d$. Recording the validation
+diagnostics at every update raises the logistic and $h=16$ times to about 0.23\,s and 1.2\,s.
+The \texttt{libsvm} fit times come from a different algorithm with a different stopping rule, so
+I did not compare them with these.
+
+\textbf{Reproducibility.} Running \texttt{python run\_all.py} regenerates every number, table and
+figure in about 4 minutes on the machine described in \texttt{README.md}, which also lists the
+package versions, the seeds and the output files. All numerical results are saved in
+\texttt{results/} as CSV, JSON and NPZ files.
+
+\appendix
+\section*{Appendix A: validation results of every candidate}
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Model & Setting & linear & xor & circles \\
+\midrule
+Logistic & $\lambda$=0 & 0.00 (0.00) & 47.70 (48.35) & 49.60 (49.13) \\
+Logistic & $\lambda$=$10^{-3}$ & 0.00 (0.00) & 47.70 (48.35) & 49.60 (49.13) \\
+Logistic & $\lambda$=$10^{-2}$ & \textbf{0.00 (0.00)} & \textbf{47.70 (48.30)} & \textbf{49.60 (49.13)} \\
+Logistic on $\phi$ & $\lambda$=0 & -- & 10.70 (10.88) & 5.10 (5.18) \\
+Logistic on $\phi$ & $\lambda$=$10^{-3}$ & -- & 10.70 (10.88) & \textbf{5.10 (5.18)} \\
+Logistic on $\phi$ & $\lambda$=$10^{-2}$ & -- & \textbf{10.65 (10.88)} & 5.15 (5.20) \\
+Linear SVM & $C$=0.1 & \textbf{0.00 (0.00)} & \textbf{48.15 (48.55)} & \textbf{49.60 (49.13)} \\
+Linear SVM & $C$=1 & 0.00 (0.00) & 48.15 (48.55) & 49.60 (49.13) \\
+Linear SVM & $C$=10 & 0.00 (0.00) & 48.15 (48.55) & 49.60 (49.13) \\
+\midrule
+Network & $h$=2, $\lambda$=0 & 0.00 [0.00/0.00/0.00] & 24.47 [30.95/11.75/30.70] & 24.17 [24.90/23.90/23.70] \\
+Network & $h$=2, $\lambda$=$10^{-3}$ & \textbf{0.00 [0.00/0.00/0.00]} & 24.52 [31.05/11.75/30.75] & 24.42 [25.30/23.95/24.00] \\
+Network & $h$=16, $\lambda$=0 & 0.00 [0.00/0.00/0.00] & 10.77 [10.85/10.75/10.70] & 5.05 [5.05/5.05/5.05] \\
+Network & $h$=16, $\lambda$=$10^{-3}$ & 0.00 [0.00/0.00/0.00] & \textbf{10.77 [10.85/10.75/10.70]} & \textbf{5.05 [5.05/5.05/5.05]} \\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Final validation error in percent after 1000 updates, with the training error in
+parentheses; the selected candidates are in bold. For the network, the first number is the mean
+validation error over the seeds and the brackets give seeds 0/1/2. The per-update histories are
+in \texttt{results/histories.csv}, and \texttt{results/validation\_candidates.csv} has the
+per-run values (cross-entropy, objective, gradient norm, times).}
+
+\section*{Appendix B: supplementary long runs (not used for any selection)}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{supplementary_long_runs.pdf}
+\caption{Networks with $h=2$ and $\lambda=0$, trained for 10\,000 updates on the training data.
+On \texttt{xor} the gap between the seeds remains although the gradient norm is close to zero,
+which points to the initialization and a spurious stationary point. On \texttt{circles} every
+seed levels off at 22--24\% (capacity).}
+\label{fig:long}
+\end{figure}
+\end{document}

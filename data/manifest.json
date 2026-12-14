@@ -1,0 +1,161 @@
+{
+  "format_version": 1,
+  "generation": {
+    "kind": "synthetic_binary_classification",
+    "seeds": {
+      "linear": 1101,
+      "xor": 1102,
+      "circles": 1103
+    },
+    "split_sizes": {
+      "train": 6000,
+      "val": 2000,
+      "test": 1000
+    },
+    "feature_dimension": 2,
+    "linear": "uniform[-1,1]^2 conditioned on abs(x1+0.6*x2-0.15)>=0.2; positive score is class1",
+    "xor": "four equiprobable (+/-0.8,+/-0.8) centers; coordinate_noise_sd=0.25; class1=opposite signs; label_flip_probability=0.1",
+    "circles": "class0 radiusU(0.2,0.8),class1 radiusU(1.1,1.7),classes equiprobable,angleU(0,2pi),coordinate_noise_sd=0.05,label_flip_probability=0.05",
+    "rng": "numpy.random.default_rng, fresh sequential draws for train/val/test"
+  },
+  "generator": "generate_data.py",
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "matplotlib": "3.10.8"
+  },
+  "files": {
+    "linear.npz": {
+      "sha256": "ae349a9f17e415c8690826280f2d28ff801806be87ff70e145cdf701e64f1970",
+      "arrays": {
+        "X_train": {
+          "shape": [
+            6000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_train": {
+          "shape": [
+            6000
+          ],
+          "dtype": "int64"
+        },
+        "X_val": {
+          "shape": [
+            2000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_val": {
+          "shape": [
+            2000
+          ],
+          "dtype": "int64"
+        },
+        "X_test": {
+          "shape": [
+            1000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_test": {
+          "shape": [
+            1000
+          ],
+          "dtype": "int64"
+        }
+      }
+    },
+    "xor.npz": {
+      "sha256": "66140aa8f6081e7968d42249b75a9350d16929ed7e548db08739b0de399ac17f",
+      "arrays": {
+        "X_train": {
+          "shape": [
+            6000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_train": {
+          "shape": [
+            6000
+          ],
+          "dtype": "int64"
+        },
+        "X_val": {
+          "shape": [
+            2000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_val": {
+          "shape": [
+            2000
+          ],
+          "dtype": "int64"
+        },
+        "X_test": {
+          "shape": [
+            1000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_test": {
+          "shape": [
+            1000
+          ],
+          "dtype": "int64"
+        }
+      }
+    },
+    "circles.npz": {
+      "sha256": "8f2a6a0ccd11eae50015dac7122225267aa7a6d6e72830f277f03ac3ffb22f64",
+      "arrays": {
+        "X_train": {
+          "shape": [
+            6000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_train": {
+          "shape": [
+            6000
+          ],
+          "dtype": "int64"
+        },
+        "X_val": {
+          "shape": [
+            2000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_val": {
+          "shape": [
+            2000
+          ],
+          "dtype": "int64"
+        },
+        "X_test": {
+          "shape": [
+            1000,
+            2
+          ],
+          "dtype": "float64"
+        },
+        "y_test": {
+          "shape": [
+            1000
+          ],
+          "dtype": "int64"
+        }
+      }
+    }
+  }
+}

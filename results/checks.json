@@ -1,0 +1,936 @@
+{
+  "data_format": {
+    "linear": {
+      "train": {
+        "X_shape": [
+          6000,
+          2
+        ],
+        "y_shape": [
+          6000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 3575,
+          "1": 2425
+        }
+      },
+      "val": {
+        "X_shape": [
+          2000,
+          2
+        ],
+        "y_shape": [
+          2000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 1197,
+          "1": 803
+        }
+      },
+      "test": {
+        "X_shape": [
+          1000,
+          2
+        ],
+        "y_shape": [
+          1000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 597,
+          "1": 403
+        }
+      },
+      "all_ok": true
+    },
+    "xor": {
+      "train": {
+        "X_shape": [
+          6000,
+          2
+        ],
+        "y_shape": [
+          6000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 3007,
+          "1": 2993
+        }
+      },
+      "val": {
+        "X_shape": [
+          2000,
+          2
+        ],
+        "y_shape": [
+          2000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 962,
+          "1": 1038
+        }
+      },
+      "test": {
+        "X_shape": [
+          1000,
+          2
+        ],
+        "y_shape": [
+          1000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 509,
+          "1": 491
+        }
+      },
+      "all_ok": true
+    },
+    "circles": {
+      "train": {
+        "X_shape": [
+          6000,
+          2
+        ],
+        "y_shape": [
+          6000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 2948,
+          "1": 3052
+        }
+      },
+      "val": {
+        "X_shape": [
+          2000,
+          2
+        ],
+        "y_shape": [
+          2000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 992,
+          "1": 1008
+        }
+      },
+      "test": {
+        "X_shape": [
+          1000,
+          2
+        ],
+        "y_shape": [
+          1000
+        ],
+        "shape_ok": true,
+        "X_finite": true,
+        "labels_in_0_1": true,
+        "class_counts": {
+          "0": 499,
+          "1": 501
+        }
+      },
+      "all_ok": true
+    }
+  },
+  "standardization": {
+    "linear": [
+      {
+        "feature_map": "identity",
+        "fitted_mean": [
+          -0.03235473568827817,
+          -0.009505845764674756
+        ],
+        "fitted_scale": [
+          0.6085287234362722,
+          0.5776750019876457
+        ],
+        "max_abs_mean_after": 1.2893390059313485e-16,
+        "max_abs_std_minus_1_after": 1.3322676295501878e-15
+      }
+    ],
+    "xor": [
+      {
+        "feature_map": "identity",
+        "fitted_mean": [
+          0.0011896868121096839,
+          -0.0022887404344695086
+        ],
+        "fitted_scale": [
+          0.8338171958821882,
+          0.8370174119950359
+        ],
+        "max_abs_mean_after": 4.141131881851834e-17,
+        "max_abs_std_minus_1_after": 6.661338147750939e-16
+      },
+      {
+        "feature_map": "xor",
+        "fitted_mean": [
+          0.0011896868121096839,
+          -0.0022887404344695086,
+          -6.68155148804433e-05
+        ],
+        "fitted_scale": [
+          0.8338171958821882,
+          0.8370174119950359,
+          0.697672659238628
+        ],
+        "max_abs_mean_after": 4.8331709005348483e-17,
+        "max_abs_std_minus_1_after": 1.4432899320127035e-15
+      }
+    ],
+    "circles": [
+      {
+        "feature_map": "identity",
+        "fitted_mean": [
+          0.0024842866877972224,
+          0.008376514428064565
+        ],
+        "fitted_scale": [
+          0.7550016256335603,
+          0.7694270127254565
+        ],
+        "max_abs_mean_after": 5.678790770957675e-17,
+        "max_abs_std_minus_1_after": 1.887379141862766e-15
+      },
+      {
+        "feature_map": "circles",
+        "fitted_mean": [
+          0.0024842866877972224,
+          0.008376514428064565,
+          1.1621217202952467
+        ],
+        "fitted_scale": [
+          0.7550016256335603,
+          0.7694270127254565,
+          0.9412144114260823
+        ],
+        "max_abs_mean_after": 1.214509974071613e-15,
+        "max_abs_std_minus_1_after": 2.1094237467877974e-15
+      }
+    ]
+  },
+  "models": {
+    "logistic_h0_identity": {
+      "vectorized_vs_single": {
+        "n_examples": 5,
+        "p_vectorized": [
+          0.7080276174410522,
+          0.012587591189316424,
+          0.7682129554154806,
+          0.026659032091859693,
+          0.5792797818383624
+        ],
+        "p_single": [
+          0.7080276174410522,
+          0.012587591189316424,
+          0.7682129554154806,
+          0.026659032091859693,
+          0.5792797818383624
+        ],
+        "max_abs_diff": 0.0
+      },
+      "gradient_lam_0": {
+        "shapes": {
+          "W": {
+            "param": [
+              1,
+              2
+            ],
+            "grad": [
+              1,
+              2
+            ],
+            "match": true
+          },
+          "b": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 3,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 1.6090465071449955e-10,
+        "max_relative_error": 3.775902604743182e-10
+      },
+      "gradient_lam_1e-2": {
+        "shapes": {
+          "W": {
+            "param": [
+              1,
+              2
+            ],
+            "grad": [
+              1,
+              2
+            ],
+            "match": true
+          },
+          "b": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 3,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 1.7697115994863566e-10,
+        "max_relative_error": 3.775902604743182e-10
+      }
+    },
+    "network_h2_identity": {
+      "vectorized_vs_single": {
+        "n_examples": 5,
+        "p_vectorized": [
+          0.33539223299834886,
+          0.34551585993058015,
+          0.33539223299834886,
+          0.3431412256061455,
+          0.33539223299834886
+        ],
+        "p_single": [
+          0.33539223299834886,
+          0.34551585993058015,
+          0.33539223299834886,
+          0.3431412256061455,
+          0.33539223299834886
+        ],
+        "max_abs_diff": 0.0
+      },
+      "gradient_lam_0": {
+        "shapes": {
+          "W1": {
+            "param": [
+              2,
+              2
+            ],
+            "grad": [
+              2,
+              2
+            ],
+            "match": true
+          },
+          "b1": {
+            "param": [
+              2
+            ],
+            "grad": [
+              2
+            ],
+            "match": true
+          },
+          "W2": {
+            "param": [
+              1,
+              2
+            ],
+            "grad": [
+              1,
+              2
+            ],
+            "match": true
+          },
+          "b2": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 9,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 6.390225848473818e-11,
+        "max_relative_error": 4.4926480697614586e-09
+      },
+      "gradient_lam_1e-2": {
+        "shapes": {
+          "W1": {
+            "param": [
+              2,
+              2
+            ],
+            "grad": [
+              2,
+              2
+            ],
+            "match": true
+          },
+          "b1": {
+            "param": [
+              2
+            ],
+            "grad": [
+              2
+            ],
+            "match": true
+          },
+          "W2": {
+            "param": [
+              1,
+              2
+            ],
+            "grad": [
+              1,
+              2
+            ],
+            "match": true
+          },
+          "b2": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 9,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 6.390225848473818e-11,
+        "max_relative_error": 7.411156245632994e-09
+      }
+    },
+    "network_h16_identity": {
+      "vectorized_vs_single": {
+        "n_examples": 5,
+        "p_vectorized": [
+          0.274543072691244,
+          0.038522999744293386,
+          0.32812003760477115,
+          0.05210368654698013,
+          0.37971057602174263
+        ],
+        "p_single": [
+          0.274543072691244,
+          0.038522999744293386,
+          0.32812003760477115,
+          0.05210368654698013,
+          0.3797105760217425
+        ],
+        "max_abs_diff": 1.1102230246251565e-16
+      },
+      "gradient_lam_0": {
+        "shapes": {
+          "W1": {
+            "param": [
+              16,
+              2
+            ],
+            "grad": [
+              16,
+              2
+            ],
+            "match": true
+          },
+          "b1": {
+            "param": [
+              16
+            ],
+            "grad": [
+              16
+            ],
+            "match": true
+          },
+          "W2": {
+            "param": [
+              1,
+              16
+            ],
+            "grad": [
+              1,
+              16
+            ],
+            "match": true
+          },
+          "b2": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 65,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 1.8001615476048727e-10,
+        "max_relative_error": 4.652570658577432e-08
+      },
+      "gradient_lam_1e-2": {
+        "shapes": {
+          "W1": {
+            "param": [
+              16,
+              2
+            ],
+            "grad": [
+              16,
+              2
+            ],
+            "match": true
+          },
+          "b1": {
+            "param": [
+              16
+            ],
+            "grad": [
+              16
+            ],
+            "match": true
+          },
+          "W2": {
+            "param": [
+              1,
+              16
+            ],
+            "grad": [
+              1,
+              16
+            ],
+            "match": true
+          },
+          "b2": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 65,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 2.0857800209217459e-10,
+        "max_relative_error": 1.2107388248992133e-07
+      }
+    },
+    "logistic_h0_xor": {
+      "vectorized_vs_single": {
+        "n_examples": 5,
+        "p_vectorized": [
+          0.7149343018190364,
+          0.79979340398606,
+          0.7694726598036783,
+          0.6645925994011276,
+          0.17050505284252537
+        ],
+        "p_single": [
+          0.7149343018190364,
+          0.79979340398606,
+          0.7694726598036783,
+          0.6645925994011275,
+          0.17050505284252537
+        ],
+        "max_abs_diff": 1.1102230246251565e-16
+      },
+      "gradient_lam_0": {
+        "shapes": {
+          "W": {
+            "param": [
+              1,
+              3
+            ],
+            "grad": [
+              1,
+              3
+            ],
+            "match": true
+          },
+          "b": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 4,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 3.241169485579398e-11,
+        "max_relative_error": 9.01546506234291e-10
+      },
+      "gradient_lam_1e-2": {
+        "shapes": {
+          "W": {
+            "param": [
+              1,
+              3
+            ],
+            "grad": [
+              1,
+              3
+            ],
+            "match": true
+          },
+          "b": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 4,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 3.241169485579398e-11,
+        "max_relative_error": 9.01546506234291e-10
+      }
+    },
+    "network_h2_xor": {
+      "vectorized_vs_single": {
+        "n_examples": 5,
+        "p_vectorized": [
+          0.6021224649667379,
+          0.7620658105838467,
+          0.6021224649667379,
+          0.771831649728233,
+          0.8119815464658121
+        ],
+        "p_single": [
+          0.6021224649667379,
+          0.7620658105838467,
+          0.6021224649667379,
+          0.771831649728233,
+          0.8119815464658121
+        ],
+        "max_abs_diff": 0.0
+      },
+      "gradient_lam_0": {
+        "shapes": {
+          "W1": {
+            "param": [
+              2,
+              3
+            ],
+            "grad": [
+              2,
+              3
+            ],
+            "match": true
+          },
+          "b1": {
+            "param": [
+              2
+            ],
+            "grad": [
+              2
+            ],
+            "match": true
+          },
+          "W2": {
+            "param": [
+              1,
+              2
+            ],
+            "grad": [
+              1,
+              2
+            ],
+            "match": true
+          },
+          "b2": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 11,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 1.8385688804745115e-10,
+        "max_relative_error": 8.66097788745573e-09
+      },
+      "gradient_lam_1e-2": {
+        "shapes": {
+          "W1": {
+            "param": [
+              2,
+              3
+            ],
+            "grad": [
+              2,
+              3
+            ],
+            "match": true
+          },
+          "b1": {
+            "param": [
+              2
+            ],
+            "grad": [
+              2
+            ],
+            "match": true
+          },
+          "W2": {
+            "param": [
+              1,
+              2
+            ],
+            "grad": [
+              1,
+              2
+            ],
+            "match": true
+          },
+          "b2": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 11,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 1.5749306719881062e-10,
+        "max_relative_error": 2.5554378732702227e-08
+      }
+    },
+    "network_h16_xor": {
+      "vectorized_vs_single": {
+        "n_examples": 5,
+        "p_vectorized": [
+          0.6388900421690483,
+          0.6212757168646894,
+          0.6979563163946498,
+          0.6038283863517003,
+          0.5856483296460997
+        ],
+        "p_single": [
+          0.6388900421690482,
+          0.6212757168646894,
+          0.6979563163946498,
+          0.6038283863517003,
+          0.5856483296460998
+        ],
+        "max_abs_diff": 1.1102230246251565e-16
+      },
+      "gradient_lam_0": {
+        "shapes": {
+          "W1": {
+            "param": [
+              16,
+              3
+            ],
+            "grad": [
+              16,
+              3
+            ],
+            "match": true
+          },
+          "b1": {
+            "param": [
+              16
+            ],
+            "grad": [
+              16
+            ],
+            "match": true
+          },
+          "W2": {
+            "param": [
+              1,
+              16
+            ],
+            "grad": [
+              1,
+              16
+            ],
+            "match": true
+          },
+          "b2": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 81,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 1.0640143280338243e-10,
+        "max_relative_error": 9.28240191670444e-08
+      },
+      "gradient_lam_1e-2": {
+        "shapes": {
+          "W1": {
+            "param": [
+              16,
+              3
+            ],
+            "grad": [
+              16,
+              3
+            ],
+            "match": true
+          },
+          "b1": {
+            "param": [
+              16
+            ],
+            "grad": [
+              16
+            ],
+            "match": true
+          },
+          "W2": {
+            "param": [
+              1,
+              16
+            ],
+            "grad": [
+              1,
+              16
+            ],
+            "match": true
+          },
+          "b2": {
+            "param": [
+              1
+            ],
+            "grad": [
+              1
+            ],
+            "match": true
+          }
+        },
+        "all_shapes_match": true,
+        "n_parameters": 81,
+        "finite_difference_eps": 1e-06,
+        "max_abs_error": 1.179985414934137e-10,
+        "max_relative_error": 6.540125405984919e-08
+      }
+    }
+  },
+  "network_init": {
+    "seed0_h16": {
+      "same_seed_identical": true,
+      "biases_zero": true,
+      "W1_shape": [
+        16,
+        2
+      ],
+      "W2_shape": [
+        1,
+        16
+      ]
+    },
+    "scale": {
+      "W1_var": 0.9907546056237281,
+      "W1_target": 1.0,
+      "W2_var": 0.06099871811067022,
+      "W2_target": 0.0625
+    }
+  },
+  "logistic_zero_init_loss": {
+    "value": 0.6931471805599454,
+    "log2": 0.6931471805599453
+  },
+  "logistic_smoothness": {
+    "linear": {
+      "lambda=0": {
+        "L": 0.2861287845934709,
+        "lr_times_L": 0.028612878459347093
+      },
+      "lambda=0.001": {
+        "L": 0.2881287845934709,
+        "lr_times_L": 0.02881287845934709
+      },
+      "lambda=0.01": {
+        "L": 0.3061287845934709,
+        "lr_times_L": 0.030612878459347095
+      }
+    },
+    "xor": {
+      "lambda=0": {
+        "L": 0.2500229584606554,
+        "lr_times_L": 0.025002295846065545
+      },
+      "lambda=0.001": {
+        "L": 0.2520229584606554,
+        "lr_times_L": 0.025202295846065544
+      },
+      "lambda=0.01": {
+        "L": 0.27002295846065544,
+        "lr_times_L": 0.027002295846065547
+      }
+    },
+    "circles": {
+      "lambda=0": {
+        "L": 0.25076197440003695,
+        "lr_times_L": 0.025076197440003695
+      },
+      "lambda=0.001": {
+        "L": 0.25276197440003695,
+        "lr_times_L": 0.025276197440003697
+      },
+      "lambda=0.01": {
+        "L": 0.27076197440003696,
+        "lr_times_L": 0.027076197440003696
+      }
+    }
+  },
+  "linear_separability": {
+    "generating_rule_min_signed_margin_train": 0.20009884376609774,
+    "strictly_separable_train": true
+  }
+}

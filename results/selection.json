@@ -1,0 +1,150 @@
+{
+  "frozen_at": "2026-11-26T23:16:36+01:00",
+  "test_arrays_loaded_before_freezing": false,
+  "curve_dataset_fixed_in_advance": "xor",
+  "selections": {
+    "linear": {
+      "logistic": {
+        "lambda": 0.01,
+        "val_error": 0.0,
+        "rule": "min final val error; tie -> larger lambda",
+        "tied_candidates": [
+          0.0,
+          0.001,
+          0.01
+        ]
+      },
+      "svm": {
+        "C": 0.1,
+        "val_error": 0.0,
+        "rule": "min val error; tie -> smaller C",
+        "tied_candidates": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "network": {
+        "selected": true,
+        "h": 2,
+        "lambda": 0.001,
+        "val_error_mean": 0.0,
+        "rule": "min mean val error over seeds 0,1,2; tie -> smaller h, then larger lambda",
+        "tied_candidates": [
+          [
+            2,
+            0.0
+          ],
+          [
+            2,
+            0.001
+          ],
+          [
+            16,
+            0.0
+          ],
+          [
+            16,
+            0.001
+          ]
+        ]
+      }
+    },
+    "xor": {
+      "logistic": {
+        "lambda": 0.01,
+        "val_error": 0.477,
+        "rule": "min final val error; tie -> larger lambda",
+        "tied_candidates": [
+          0.0,
+          0.001,
+          0.01
+        ]
+      },
+      "svm": {
+        "C": 0.1,
+        "val_error": 0.4815,
+        "rule": "min val error; tie -> smaller C",
+        "tied_candidates": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "network": {
+        "selected": true,
+        "h": 16,
+        "lambda": 0.001,
+        "val_error_mean": 0.10766666666666667,
+        "rule": "min mean val error over seeds 0,1,2; tie -> smaller h, then larger lambda",
+        "tied_candidates": [
+          [
+            16,
+            0.0
+          ],
+          [
+            16,
+            0.001
+          ]
+        ]
+      },
+      "logistic_mapped": {
+        "lambda": 0.01,
+        "val_error": 0.1065,
+        "rule": "min final val error; tie -> larger lambda",
+        "tied_candidates": [
+          0.01
+        ]
+      }
+    },
+    "circles": {
+      "logistic": {
+        "lambda": 0.01,
+        "val_error": 0.496,
+        "rule": "min final val error; tie -> larger lambda",
+        "tied_candidates": [
+          0.0,
+          0.001,
+          0.01
+        ]
+      },
+      "svm": {
+        "C": 0.1,
+        "val_error": 0.496,
+        "rule": "min val error; tie -> smaller C",
+        "tied_candidates": [
+          0.1,
+          1.0,
+          10.0
+        ]
+      },
+      "network": {
+        "selected": true,
+        "h": 16,
+        "lambda": 0.001,
+        "val_error_mean": 0.05050000000000001,
+        "rule": "min mean val error over seeds 0,1,2; tie -> smaller h, then larger lambda",
+        "tied_candidates": [
+          [
+            16,
+            0.0
+          ],
+          [
+            16,
+            0.001
+          ]
+        ]
+      },
+      "logistic_mapped": {
+        "lambda": 0.001,
+        "val_error": 0.051,
+        "rule": "min final val error; tie -> larger lambda",
+        "tied_candidates": [
+          0.0,
+          0.001
+        ]
+      }
+    }
+  },
+  "failed_runs": []
+}
