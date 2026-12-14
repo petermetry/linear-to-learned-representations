@@ -5,6 +5,35 @@ Machine Learning homework, 2026/2027. Peter John Badie METRY, matricola 2231721.
 This repository has the code, the data, the saved results, the figures and the report. The
 report is `report/report.pdf`, and its LaTeX source is `report/report.tex`.
 
+## Datasets and results
+
+![The three training sets](assets/dataset-preview.png)
+
+The three training sets. In `linear` the classes are separated by a line with a margin, in `xor`
+10% of the labels are flipped, and in `circles` 5% are flipped.
+
+![Decision regions of the selected models](figures/decision_regions.png)
+
+Figure 1. Decision regions of the selected models in the input plane, drawn over the training
+points. The shaded areas are the predicted classes, the black curve is the learned boundary and
+the dashed curve is the rule that generated the labels. Logistic regression and the linear SVM
+get 48-50% test error on `xor` and `circles`. The network with 16 hidden units and logistic
+regression on the hand-made features both reach the error of the generating rule: about 10.8%
+on `xor` and 4.5% on `circles`.
+
+![Training curves on xor](figures/training_curves_xor.png)
+
+Figure 2. Training curves on `xor` for the selected logistic model and the three seeds of the
+selected network (16 hidden units), over the 1000 updates. From left to right: the regularized
+training objective, the validation cross-entropy, the training error and the validation error.
+The dotted line is the error of the Bayes rule (9.96%).
+
+![Networks with two hidden units trained for 10,000 updates](figures/supplementary_long_runs.png)
+
+Figure 3. Networks with two hidden units trained ten times longer than the budget, as a check
+(not used to select any model). On `xor`, seeds 0 and 2 stay at about 30% training error while
+seed 1 gets to 12%. On `circles` all three seeds level off between 22% and 24%.
+
 ## Running it
 
 From this folder (the one that contains `data/`), run
@@ -66,7 +95,8 @@ circles.npz  8f2a6a0ccd11eae50015dac7122225267aa7a6d6e72830f277f03ac3ffb22f64
 ```
 
 `load_data.py`, `generate_data.py`, `data/DATASET.md`, `data/manifest.json` and
-`assets/dataset-preview.pdf` are also the supplied files and have not been modified.
+`assets/dataset-preview.pdf` are also the supplied files and have not been modified. `assets/dataset-preview.png`
+is a PNG copy of that preview for this README.
 `run_all.py` imports the samplers in `generate_data.py` only to draw new Monte Carlo samples for
 the reference error rates; those samples are never mixed with the supplied splits.
 
