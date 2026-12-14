@@ -1,5 +1,7 @@
 # From Linear Classifiers to Learned Representations
 
+Logistic regression, a linear SVM and a one-hidden-layer ReLU network written in NumPy and compared on linear, XOR and circles data
+
 ## Datasets and results
 
 ![The three training sets](assets/dataset-preview.png)
